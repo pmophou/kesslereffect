@@ -4,7 +4,10 @@
 /* Feedback counter. Leave null to hide the number. Put a REAL number here
    (for example from your school survey) and it is shown under the buttons,
    plus the votes made on this device. */
-const USEFUL_COUNT = 94;
+// shared "useful" counter, stored in Supabase (table yes_votes; see the SQL in the project notes).
+// The publishable key is public by design: it can only read the total and add one vote.
+const COUNTER = { url: "https://cznfsguhadaljlylrfae.supabase.co/rest/v1/rpc/", key: "sb_publishable_7zjPnBwYiEoJd8zf_IzRSg_5C1lEWuV" };
+let usefulCount = null;   // unknown until Supabase answers; hidden if it never does
 
 /* ============ 1. LANGUAGES ============ */
 const LANGS = ["fr", "en", "de"];
@@ -153,19 +156,30 @@ document.querySelectorAll(".number").forEach((el) => numObserver.observe(el));
 
 /* ============ 6. FEEDBACK ============ */
 const fbActions = document.getElementById("fbActions"), fbThanks = document.getElementById("fbThanks"), fbCount = document.getElementById("fbCount");
+function counterCall(fn) {
+  return fetch(COUNTER.url + fn, {
+    method: "POST",
+    headers: { apikey: COUNTER.key, "Content-Type": "application/json" },
+    body: "{}",
+  }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+}
 function renderCount() {
   const vote = localStorage.getItem("od_vote");
   fbActions.hidden = !!vote;
   fbThanks.hidden = !vote;
-  if (USEFUL_COUNT === null) { fbCount.hidden = true; return; }
-  const n = USEFUL_COUNT + (vote === "yes" ? 1 : 0);
-  fbCount.textContent = t("fb_count").replace("{n}", fmt(n));
+  if (typeof usefulCount !== "number") { fbCount.hidden = true; return; }
+  fbCount.textContent = t("fb_count").replace("{n}", fmt(usefulCount));
   fbCount.hidden = false;
 }
+counterCall("get_yes_count").then((n) => { usefulCount = n; renderCount(); }).catch(() => {});
 fbActions.addEventListener("click", (e) => {
   const b = e.target.closest("[data-vote]");
   if (!b) return;
   localStorage.setItem("od_vote", b.dataset.vote);
+  if (b.dataset.vote === "yes") {
+    if (typeof usefulCount === "number") usefulCount += 1;          // show it right away
+    counterCall("add_yes_vote").then((n) => { usefulCount = n; renderCount(); }).catch(() => {});
+  }
   renderCount();
 });
 

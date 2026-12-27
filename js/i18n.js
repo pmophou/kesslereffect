@@ -165,7 +165,7 @@ window.I18N = {
 
     src_title: "Sources principales",
     back_top: "Retour en haut",
-    privacy: "Confidentialité : ce site n’utilise ni cookies ni outil de mesure d’audience, et n’envoie aucune donnée. Votre choix de langue et votre réponse à la question ci-dessus sont enregistrés uniquement sur votre appareil.",
+    privacy: "Confidentialité : ce site n’utilise ni cookies ni outil de mesure d’audience. Le nombre de personnes ayant trouvé le site utile est stocké chez Supabase (hébergeur de base de données) : un clic sur « Oui » y ajoute un vote anonyme, sans nom, e-mail ni autre donnée personnelle. Votre choix de langue et votre réponse sont enregistrés sur votre appareil.",
     footer: "Travail de recherche de Pauline Mophou, 2026.",
     stat_src: "Source : ESA, statistiques de l’environnement spatial, mise à jour du 17 novembre 2026",
     webgl_off: "La Terre 3D n’a pas pu se charger sur cet appareil."
@@ -333,7 +333,7 @@ window.I18N = {
 
     src_title: "Main sources",
     back_top: "Back to top",
-    privacy: "Privacy: this site uses no cookies or analytics and sends no data anywhere. Your language choice and your answer to the question above are stored only on your device.",
+    privacy: "Privacy: this site uses no cookies or analytics. The number of people who found the site useful is stored with Supabase (a database host): clicking “Yes” adds one anonymous vote, with no name, email or other personal data. Your language choice and your answer are stored on your device.",
     footer: "Research project by Pauline Mophou, 2026.",
     stat_src: "Source: ESA, Space Environment Statistics, updated 17 November 2026",
     webgl_off: "The 3D Earth could not load on this device."
@@ -501,7 +501,7 @@ window.I18N = {
 
     src_title: "Wichtigste Quellen",
     back_top: "Nach oben",
-    privacy: "Datenschutz: Diese Seite verwendet weder Cookies noch Analyse-Tools und sendet keine Daten. Ihre Sprachwahl und Ihre Antwort auf die Frage oben werden nur auf Ihrem Gerät gespeichert.",
+    privacy: "Datenschutz: Diese Seite verwendet weder Cookies noch Analyse-Tools. Die Zahl der Personen, die die Seite nützlich fanden, wird bei Supabase (einem Datenbank-Anbieter) gespeichert: Ein Klick auf „Ja“ fügt eine anonyme Stimme hinzu, ohne Namen, E-Mail oder andere persönliche Daten. Ihre Sprachwahl und Ihre Antwort werden auf Ihrem Gerät gespeichert.",
     footer: "Forschungsarbeit von Pauline Mophou, 2026.",
     stat_src: "Quelle: ESA, Space Environment Statistics, Stand 17. November 2026",
     webgl_off: "Die 3D-Erde konnte auf diesem Gerät nicht geladen werden."
