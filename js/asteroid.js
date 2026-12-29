@@ -1,5 +1,6 @@
-/* asteroid.js — the original shooting star, kept as pure decoration.
-   No more click → game: it just crosses the screen now and then. */
+/* asteroid.js — the original shooting star, kept as a small reward for curious visitors.
+   It crosses the screen ONCE per visit, only after ~40-55 s spent on the page (tab visible)
+   and once the visitor has scrolled past the first screen. */
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -32,7 +33,19 @@
     s.style.animation = `starFly ${dur}s ease-in-out forwards`;
     document.body.appendChild(s);
     setTimeout(() => s.remove(), dur * 1000 + 200);
-    setTimeout(spawn, (16 + Math.random() * 16) * 1000);
   }
-  setTimeout(spawn, (5 + Math.random() * 6) * 1000);
+
+  if (sessionStorage.getItem("od_star")) return;           // already seen during this visit
+  const waitFor = 40 + Math.random() * 15;                   // seconds of real presence on the page
+  let seen = 0, explored = false;
+  const tick = setInterval(() => {
+    if (document.hidden) return;                             // time in another tab doesn't count
+    if (window.scrollY > window.innerHeight * 0.8) explored = true;
+    seen += 1;
+    if (seen >= waitFor && explored) {
+      clearInterval(tick);
+      sessionStorage.setItem("od_star", "1");
+      spawn();
+    }
+  }, 1000);
 })();

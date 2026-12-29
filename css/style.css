@@ -41,14 +41,23 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; lett
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
 /* ===== 3D background ===== */
-#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
 .scene-shade {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.65) 40%, rgba(0,0,0,0) 64%);
   transition: background-color 1s ease;
 }
 .scene-shade.dim { background-color: rgba(0,0,0,.62); }   /* while reading: the Earth stays, but quietly */
+.scene-shade.deep { background-color: rgba(0,0,0,.8); }   /* Outlook → end: the Earth comes back, very dark */
 .scene-shade.black { background-color: #000; }
+.warm-glow {   /* Solutions: a soft warm light that appears on each arrival, then fades away (hope after the problem) */
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,205,120,.24), rgba(255,190,100,.08) 45%, rgba(0,0,0,0) 72%);
+}
+.warm-glow.on { animation: warmGlow 7s ease-in-out forwards; }
+@keyframes warmGlow { 0% { opacity: 0; } 18% { opacity: 1; } 50% { opacity: .85; } 100% { opacity: 0; } }
+.solo { margin-bottom: var(--space-6); }
+.solo .text { max-width: 62%; }
 .no-webgl {
   position: fixed; inset: 0; z-index: 0; display: grid; place-items: end center; padding: var(--space-4);
   background: url("../img/bg-earth2.jpg") center/cover; color: var(--muted); font-size: 13px;
@@ -65,13 +74,28 @@ main { position: relative; z-index: 2; }
 }
 .topbar.solid { background: rgba(3,6,12,.86); backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: var(--space-1); text-decoration: none; font-family: var(--font-display); font-weight: 600; letter-spacing: .02em; }
-.links { display: flex; gap: var(--space-4); margin-left: auto; }
+.links { display: flex; gap: var(--space-4); margin-left: auto; position: relative; }
+/* one blue bar that glides straight from the current section to the clicked one */
+.nav-ink { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--blue); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.22,.61,.36,1), width .45s cubic-bezier(.22,.61,.36,1), opacity .25s; }
 .links a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; position: relative; }
 .links a:hover, .links a.active { color: #fff; }
-.links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue); }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
-.lang button { border: 0; background: none; padding: 5px 11px; border-radius: 5px; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--muted); }
-.lang button[aria-pressed="true"] { background: var(--blue); color: #000; }
+.lang a { padding: 5px 11px; border-radius: 5px; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--muted); text-decoration: none; }
+.lang a:hover { color: #fff; }
+.lang a[aria-current="page"] { background: var(--blue); color: #000; }
+/* phone language button (hidden on laptops) */
+.lang-mobile { display: none; position: relative; margin-left: auto; }
+.lang-btn { border: 1px solid rgba(255,255,255,.25); background: none; border-radius: 8px; padding: 5px 11px; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: #fff; }
+.lang-btn[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+/* the choices open on the same line, to the left of the button, so they never cover the section links */
+.lang-panel { position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); display: flex; gap: 2px;
+  background: rgba(3,6,12,.97); border: 1px solid var(--line); border-radius: 8px; padding: 3px; animation: langIn .18s ease-out; }
+.lang-panel[hidden] { display: none; }
+.lang-panel a { padding: 4px 10px; border-radius: 5px; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--muted); text-decoration: none; }
+.lang-panel a:hover { color: #fff; }
+.lang-panel a[aria-current="page"] { background: var(--blue); color: #000; }
+@keyframes langIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ===== Buttons ===== */
 .btn {
@@ -137,8 +161,9 @@ h3 { font-size: clamp(23px, 2.2vw, 29px); font-weight: 600; margin-bottom: var(-
 .slider-tabs button { border: 0; border-bottom: 2px solid transparent; background: none; padding: var(--space-1) var(--space-2) var(--space-2); font-size: 15px; color: var(--muted); margin-bottom: -1px; }
 .slider-tabs button:hover { color: #fff; }
 .slider-tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--blue); }
-.slider-viewport { overflow: hidden; transition: height .4s ease; }
-.slider-track { display: flex; align-items: flex-start; transition: transform .5s cubic-bezier(.6,.05,.2,1); }
+.slider-viewport { overflow: hidden; }
+.slider-track { display: flex; align-items: flex-start; transition: transform .38s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slider-track.dragging { transition: none; }
 .slide { flex: 0 0 100%; display: grid; grid-template-columns: 34fr 21fr; gap: var(--space-5); align-items: start; }
 .slide .figure { position: static; }
 .slide .figure img { aspect-ratio: 4 / 3.6; max-height: 56vh; }
@@ -205,16 +230,28 @@ h3 { font-size: clamp(23px, 2.2vw, 29px); font-weight: 600; margin-bottom: var(-
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
+  html { scroll-padding-top: 95px; }   /* the two-line bar must not hide the section titles */
   .perspective { max-width: none; }
+  .solo .text { max-width: none; }
   .slider-tabs { display: none; }   /* phones/tablets: arrows + dots + "2 / 4" only */
   /* the carousel sits in a rounded frame so it reads as one block, separate from the text around it */
   .slider { border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: var(--space-3) var(--space-3) var(--space-2); background: rgba(0,0,0,.6); }
   .slider-track { touch-action: pan-y; }
   .slider-nav { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); }
-  .links { display: none; }
-  .lang { margin-left: auto; }
+  /* phones: logo + language button on the first line, the four sections always visible on the second */
+  .topbar { flex-wrap: wrap; row-gap: 4px; padding-top: var(--space-1); padding-bottom: 4px; }
+  .lang-btn { padding: 4px 10px; }
+  .lang { display: none; }
+  .lang-mobile { display: block; }
+  .links { order: 3; width: 100%; margin-left: 0; gap: var(--space-2); justify-content: space-between;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { font-size: 14px; white-space: nowrap; padding: 4px 0; }
+  @media (max-width: 360px) { .links a { font-size: 13px; } }
+  .topbar:not(.solid) { background: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.35) 80%, rgba(0,0,0,0)); }
   .scene-shade { background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.1) 75%); }
   .scene-shade.dim { background-color: rgba(0,0,0,.72); }
+  .scene-shade.deep { background-color: rgba(0,0,0,.84); }
   .scene-shade.black { background-color: #000; }
   .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; padding-top: 42vh; padding-bottom: var(--space-6); }
   .hero .btn { display: none; }
@@ -239,4 +276,5 @@ h3 { font-size: clamp(23px, 2.2vw, 29px); font-weight: 600; margin-bottom: var(-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .slider-track { transition: none; }
+  .nav-ink { transition: none; }
 }

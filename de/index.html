@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weltraumschrott und das Kessler-Syndrom erklärt</title>
+  <meta name="description" content="Weltraumschrott verstehen: Entwicklung, Ursachen, das Kessler-Syndrom und mögliche Lösungen, mit interaktiver Simulation und den neuesten ESA-Zahlen.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <meta property="og:title" content="Weltraumschrott und das Kessler-Syndrom erklärt">
+  <meta property="og:description" content="Weltraumschrott verstehen: Entwicklung, Ursachen, das Kessler-Syndrom und mögliche Lösungen, mit interaktiver Simulation und den neuesten ESA-Zahlen.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kesslereffect.org/img/share.jpg">
+  <meta property="og:url" content="https://kesslereffect.org/de/">
+  <link rel="canonical" href="https://kesslereffect.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://kesslereffect.org/fr/">
+  <link rel="alternate" hreflang="en" href="https://kesslereffect.org/en/">
+  <link rel="alternate" hreflang="de" href="https://kesslereffect.org/de/">
+  <link rel="alternate" hreflang="x-default" href="https://kesslereffect.org/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- 3D scene (Earth + debris + stars), fixed behind everything -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scene-shade" id="sceneShade" aria-hidden="true"></div>
+  <div class="warm-glow" id="warmGlow" aria-hidden="true"></div>
+  <div class="no-webgl" id="noWebgl" hidden><span data-i18n="webgl_off">Die 3D-Erde konnte auf diesem Gerät nicht geladen werden.</span></div>
+
+  <!-- one single navigation bar -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#4aa3ff"/><ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="#cfe6ff" stroke-width="1.3" transform="rotate(-20 16 16)"/><circle cx="28.5" cy="11.6" r="1.6" fill="#fff"/></svg>
+      <span>Orbital&nbsp;Debris</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#evolution" data-i18n="nav_evo">Entwicklung</a>
+      <a href="#causes" data-i18n="nav_causes">Ursachen</a>
+      <a href="#consequences" data-i18n="nav_cons">Folgen</a>
+      <a href="#solutions" data-i18n="nav_sol">Lösungen</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language / Sprache">
+      <a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">FR</a><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="page">DE</a>
+    </div>
+    <!-- phones: small language button (the sections stay visible in the bar) -->
+    <div class="lang-mobile">
+      <button class="lang-btn" id="langBtn" type="button" aria-expanded="false" aria-controls="langPanel" aria-label="Sprache">DE</button>
+      <div class="lang-panel" id="langPanel" hidden>
+        <a href="../fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="../de/" hreflang="de" lang="de" data-lang="de" title="Deutsch" aria-current="page">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-scene="hero">
+      <div class="hero-inner">
+        <h1 data-i18n="hero_title">Schrott<br>im Orbit</h1>
+        <p class="hero-sub" data-i18n="hero_sub">Der Preis des Nichtstuns und mögliche Lösungen</p>
+        <a class="btn" href="#evolution" data-i18n="hero_cta">Erkundung starten</a>
+      </div>
+      <div class="scroll-hint"><span data-i18n="hero_scroll">Scrollen</span><i></i></div>
+    </section>
+
+    <!-- ================= EVOLUTION ================= -->
+    <section id="evolution" class="chapter">
+      <header class="chapter-head" data-scene="evo-text">
+        <h2 data-i18n="evo_title">Wie sich der Weltraum verändert hat</h2>
+        <p class="lead" data-i18n="evo_lead">Mit der Zeit wächst die Zahl der Objekte im Orbit exponentiell, viel schneller, als man denkt. Die Entwicklung der Raumfahrt zeigt den direkten Zusammenhang zwischen dem Interesse am Weltraum und der Zunahme von Weltraumschrott.</p>
+      </header>
+
+      <!-- key dates (static, quick to read) -->
+      <ol class="timeline" data-scene="evo-text">
+        <li><b>1957</b><span data-i18n="ev_1957">Sputnik 1, das erste menschengemachte Objekt im Orbit</span></li>
+        <li><b>1978</b><span data-i18n="ev_1978">Donald Kessler beschreibt die Kettenreaktion</span></li>
+        <li><b>1996</b><span data-i18n="ev_1996">CERISE, der erste von Schrott getroffene Satellit</span></li>
+        <li><b>2007</b><span data-i18n="ev_2007">Chinesischer Antisatellitentest (Fengyun-1C)</span></li>
+        <li><b>2009</b><span data-i18n="ev_2009">Kollision von Iridium-33 und Kosmos-2251</span></li>
+        <li><b>2019</b><span data-i18n="ev_2019">Beginn der Mega-Konstellationen</span></li>
+        <li><b>2021</b><span data-i18n="ev_2021">Russischer Antisatellitentest (Kosmos 1408)</span></li>
+      </ol>
+
+      <div class="grid-2" data-scene="evo-text">
+        <article class="text">
+          <h3 data-i18n="democ_title">Der Weltraum für alle</h3>
+          <div class="prose" data-i18n="democ_body"><p>Das Raumfahrtzeitalter begann am 4. Oktober 1957 mit dem Start von Sputnik 1 durch die Sowjetunion. Es war ein weltweiter Wendepunkt: Zum ersten Mal umkreiste ein von Menschen gebautes Objekt die Erde. Der Start bewegte die Menschen und weckte echte wissenschaftliche Neugier für einen damals noch kleinen Bereich. Es folgten die ersten Erkundungen des Orbits und die ersten Raumfahrtmissionen.</p><p>Ab den 1990er-Jahren (und vor allem nach 2000) galt der Weltraum zunehmend als fruchtbares Feld voller wirtschaftlicher und strategischer Chancen. Telekommunikations- und Navigationssatelliten vervielfachten sich, und Starts wurden häufiger. Die großen Raumfahrtmächte (USA, Russland, China) waren nicht mehr die Einzigen, die massiv investierten; private Unternehmen wie SpaceX und Blue Origin begannen, den Markt zu prägen.</p><p>Diese schrittweise Öffnung der Branche für mehr Länder und Unternehmen ist eine echte Demokratisierung des Weltraums und erklärt zu großen Teilen das heutige Interesse an der Raumfahrt.</p></div>
+        </article>
+        <aside class="stats">
+          <div class="stat big"><span class="number" data-target="28840">0</span><p data-i18n="stat1">Satelliten insgesamt in eine Erdumlaufbahn gebracht</p></div>
+          <div class="stat-row">
+            <div class="stat"><span class="number" data-target="7420">0</span><p data-i18n="stat2">Orbitalstarts seit 1957</p></div>
+            <div class="stat"><span class="number" data-target="47620">0</span><p data-i18n="stat3">heute verfolgte Weltraumobjekte</p></div>
+          </div>
+          <p class="stat-source"><a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener" data-i18n="stat_src">Quelle: ESA, Space Environment Statistics, Stand 17. November 2026</a></p>
+        </aside>
+      </div>
+
+      <div class="grid-2" data-scene="evo-text">
+        <article class="text">
+          <h3 data-i18n="chart_title">Orbitaldaten im Überblick</h3>
+          <div class="prose" data-i18n="chart_body"><p>Das Diagramm stammt von der ESA (Europäische Weltraumorganisation) aus dem Jahr 2024. Es zeigt einen deutlichen Bruch nach 2010 und eine starke Beschleunigung ab 2020. In nur zehn Jahren steigt die Gesamtzahl der Objekte von etwa 25.000 auf fast 35.000. Die Daten zeigen die Auswirkungen der oben beschriebenen Demokratisierung der Raumfahrt.</p><p>Heute fügt jeder Start nicht nur aktive Satelliten (PL) hinzu, sondern auch Fragmente (PF, PD, RF, RD), Raketenstufen (RB) und winzige, nicht identifizierbare Trümmer (UI). Diese schnelle Anhäufung überlastet die Umlaufbahnen und erhöht das Kollisionsrisiko stark, sodass der erdnahe Weltraum immer instabiler wird.</p></div>
+        </article>
+        <figure class="figure chart">
+          <button class="zoomable" type="button" data-full="../img/graphic1.jpg"><img src="../img/graphic1.jpg" width="1600" height="771" alt="Anzahl der Objekte in allen Umlaufbahnen im Zeitverlauf. Quelle: ESA, 2024. Zum Vergrößern klicken." data-i18n-alt="chart_cap"></button>
+          <figcaption data-i18n="chart_cap">Anzahl der Objekte in allen Umlaufbahnen im Zeitverlauf. Quelle: ESA, 2024. Zum Vergrößern klicken.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CAUSES ================= -->
+    <section id="causes" class="chapter" data-scene="causes">
+      <header class="chapter-head">
+        <h2 data-i18n="causes_title">Die Ursachen</h2>
+        <p class="lead" data-i18n="causes_lead">Um wirksame Lösungen zu finden, müssen wir verstehen, wie diese Anhäufung entstanden ist und warum sich unsere Umlaufbahnen so schnell füllen.</p>
+      </header>
+
+      <div class="slider" id="slider">
+        <div class="slider-tabs" role="tablist" id="sliderTabs">
+          <button role="tab" data-i18n="c1_title">Unfallbedingte Kollisionen</button>
+          <button role="tab" data-i18n="c2_title">Explodierende Raketenstufen im Orbit</button>
+          <button role="tab" data-i18n="c3_title">Absichtliche Zerstörung</button>
+          <button role="tab" data-i18n="c4_title">Schwache Gesetzgebung</button>
+        </div>
+        <div class="slider-viewport">
+          <div class="slider-track" id="sliderTrack">
+            <article class="slide" style="--halo: rgba(74,163,255,.28)">
+              <div class="slide-text"><h3 data-i18n="c1_title">Unfallbedingte Kollisionen</h3><div class="prose" data-i18n="c1_body"><p>Eine der Hauptquellen für Weltraumschrott sind unbeabsichtigte Kollisionen zwischen Objekten im Orbit. Der erste durch Schrott beschädigte Satellit war 1996 der französische Satellit CERISE. Ein kleines Fragment einer alten Ariane-Raketenstufe traf ihn mit sehr hoher Geschwindigkeit, veränderte seine Umlaufbahn und erzeugte neuen Schrott. Das Ereignis zeigte, dass schon ein Objekt von wenigen Zentimetern schwere Schäden verursachen kann.</p><p>Der folgenschwerste Unfall ereignete sich 2009, als der amerikanische Satellit Iridium-33 mit fast 39.000 km/h mit dem russischen Satelliten Kosmos-2251 zusammenstieß. Die Kollision zerstörte einen funktionierenden Satelliten, erzeugte mehrere tausend Fragmente und verteilte die Trümmer auf verschiedene Umlaufbahnen. Ein großer Teil davon kreist noch heute um die Erde, und manche Fragmente bleiben jahrzehntelang dort.</p><p>Ein einzelner Unfall mag harmlos wirken, kann den Weltraum aber über Generationen verschmutzen.</p></div></div>
+              <figure class="figure"><img src="../img/iridium2.jpg" width="1024" height="1376" alt="Die Kollision von Iridium-33 und Kosmos-2251 im Jahr 2009: Verteilung der Trümmer um die Erde. Zum Vergrößern klicken." data-i18n-alt="c1_cap" style="object-position:50% 40%"><figcaption data-i18n="c1_cap">Die Kollision von Iridium-33 und Kosmos-2251 im Jahr 2009: Verteilung der Trümmer um die Erde. Zum Vergrößern klicken.</figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(255,140,60,.25)">
+              <div class="slide-text"><h3 data-i18n="c2_title">Explodierende Raketenstufen im Orbit</h3><div class="prose" data-i18n="c2_body"><p>Eine weitere wichtige Ursache sind Explosionen ausgedienter Raketenstufen. Nach einem Start enthalten manche Stufen noch Treibstoff oder gespeicherte Energie. Ohne Passivierung (Ablassen des Treibstoffs und Abschalten der Batterien) kann sich Überdruck aufbauen und eine spontane Explosion auslösen.</p><p>Zwischen den 1970er- und 1990er-Jahren explodierten mehrere Oberstufen und erzeugten jeweils Hunderte von Fragmenten. Die ESA (Europäische Weltraumorganisation) betrachtet diese Ereignisse heute als eine der Hauptquellen für Weltraumschrott.</p><p>Auch wenn es inzwischen Maßnahmen wie die Passivierung gibt, werden sie nicht immer richtig umgesetzt. Deshalb kommt es auch heute noch zu solchen Vorfällen.</p></div></div>
+              <figure class="figure"><img src="../img/explosion.jpg" width="1280" height="853" alt="Künstlerische Darstellung einer explodierenden Raketenstufe im Orbit." data-i18n-alt="c2_cap" style="object-position:60% 40%"><figcaption data-i18n="c2_cap">Künstlerische Darstellung einer explodierenden Raketenstufe im Orbit.</figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(200,90,255,.25)">
+              <div class="slide-text"><h3 data-i18n="c3_title">Absichtliche Zerstörung</h3><div class="prose" data-i18n="c3_body"><p>Die absichtliche Zerstörung von Satelliten (Antisatelliten- oder ASAT-Tests) ist eine schwerwiegende und umstrittene Quelle von Weltraumschrott. 2007 zerstörte China seinen Satelliten Fengyun-1C in rund 850 km Höhe. Der Einschlag erzeugte eine riesige Trümmerwolke mit über 2.000 Fragmenten größer als 10 cm und etwa 1.500 kleineren Teilen. Er gilt als das umweltschädlichste Ereignis der gesamten Raumfahrtgeschichte. In dieser Höhe können Trümmer jahrzehntelang im Orbit bleiben.</p><p>Trotzdem folgten andere Länder. 2021 zerstörte Russland seinen Satelliten Kosmos 1408 und erzeugte über 1.600 neue Trümmerteile, von denen sich viele noch immer im Orbit befinden. Die Lage war so gefährlich, dass die Astronauten der ISS (Internationale Raumstation) Schutz suchen mussten.</p><p>Jeder dieser Tests erzeugt Trümmerwolken, die das Risiko von Kettenkollisionen stark erhöhen. Wie die ESA betont, ist die Weltraumverschmutzung grundsätzlich proportional zur Zahl der Starts, doch diese absichtlichen Zerstörungen verschärfen das Problem schlagartig und beschleunigen die Militarisierung des Weltraums.</p></div></div>
+              <figure class="figure"><img src="../img/kosmos.jpg" width="1600" height="1066" alt="Künstlerische Darstellung einer Antisatellitenwaffe, die einen Satelliten ins Visier nimmt." data-i18n-alt="c3_cap" style="object-position:55% 40%"><figcaption data-i18n="c3_cap">Künstlerische Darstellung einer Antisatellitenwaffe, die einen Satelliten ins Visier nimmt.</figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(120,255,200,.2)">
+              <div class="slide-text"><h3 data-i18n="c4_title">Schwache Gesetzgebung</h3><div class="prose" data-i18n="c4_body"><p>Die Anhäufung von Weltraumschrott erklärt sich auch durch einen zu schwachen rechtlichen Rahmen.</p><p>Der Weltraumvertrag (Outer Space Treaty) wurde 1967 verabschiedet. Er verbietet Atomwaffen im Weltraum und schreibt eine friedliche Nutzung vor, verbietet aber keine konventionellen Waffen. Staaten können also militärische Raumfahrtprogramme betreiben, und selbst zivile Satelliten können für strategische Zwecke umgenutzt werden. Am beunruhigendsten ist, dass dieser Vertrag bis heute der wichtigste internationale Text für den Weltraum ist.</p><p>Das 1972 verabschiedete Übereinkommen über die völkerrechtliche Haftung für Schäden durch Weltraumgegenstände macht Staaten nach einem Schaden haftbar, enthält aber keine Regeln zur Vermeidung von Schrott und keine Sanktionen.</p><p>Die Europäische Union hat einen freiwilligen Verhaltenskodex vorgeschlagen, der jedoch nicht verbindlich ist. Die Folge: Mächte wie die USA, Russland und China rechtfertigen ihr Handeln weiterhin mit nationaler Sicherheit, während die Militarisierung des Weltraums voranschreitet und die damit verbundenen Risiken steigen.</p></div></div>
+              <figure class="figure"><img src="../img/space-treaty3.jpg" width="913" height="936" alt="Unterzeichnung des Weltraumvertrags, 1967." data-i18n-alt="c4_cap" style="object-position:50% 45%"><figcaption data-i18n="c4_cap">Unterzeichnung des Weltraumvertrags, 1967.</figcaption></figure>
+            </article>
+          </div>
+        </div>
+        <div class="slider-nav">
+          <button class="arrow" id="prevSlide" aria-label="Vorherige Ursache">‹</button>
+          <div class="dots" id="sliderDots"></div>
+          <button class="arrow" id="nextSlide" aria-label="Nächste Ursache">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSEQUENCES ================= -->
+    <section id="consequences" class="chapter">
+      <header class="chapter-head" data-scene="cons">
+        <h2 data-i18n="cons_title">Die Folgen</h2>
+        <p class="lead" data-i18n="cons_lead">Über unseren Köpfen bedroht eine unsichtbare Verschmutzung direkt unsere Satelliten, die Weltwirtschaft und unsere Infrastruktur.</p>
+      </header>
+
+      <div class="grid-2" data-scene="cons">
+        <article class="text"><h3 data-i18n="k1_title">Risiken für aktive Satelliten</h3><div class="prose" data-i18n="k1_body"><p>Kollisionen zwischen Schrott und aktiven Satelliten sind heute eine große Gefahr für die Raumfahrt. 2021, nach der Zerstörung des russischen Satelliten Kosmos 1408, bedrohte eine Trümmerwolke direkt die ISS (Internationale Raumstation), und die Besatzung musste in den Rettungskapseln Schutz suchen. Das zeigt, dass Weltraumschrott nicht nur Maschinen, sondern auch Menschenleben gefährdet.</p><p>Laut NASA liegt die jährliche Wahrscheinlichkeit einer Kollision mit einem Objekt über einem Zentimeter bei etwa 0,3 %, hoch genug, um regelmäßige Ausweichmanöver nötig zu machen. Zwischen 1999 und 2022 wurden über 30 davon zum Schutz der ISS durchgeführt, und die Zahl steigt mit der Zunahme privater Konstellationen wie Starlink und Project Kuiper.</p><p>Schon ein 1 cm großes Fragment mit fast 10 km/s kann so viel Energie freisetzen wie eine Gewehrkugel. Solche Einschläge schwächen Strukturen, beschädigen Sensoren und stören die Kommunikation, bis Satelliten und Stationen nach und nach ausfallen.</p></div></article>
+        <figure class="figure"><img src="../img/velocity2.jpg" width="1113" height="993" alt="Einschlag von Weltraumschrott mit sehr hoher Geschwindigkeit in einen Metallblock." data-i18n-alt="k1_cap" style="object-position:50% 45%"><figcaption data-i18n="k1_cap">Einschlag von Weltraumschrott mit sehr hoher Geschwindigkeit in einen Metallblock.</figcaption></figure>
+      </div>
+      <div class="grid-2" data-scene="cons">
+        <article class="text"><h3 data-i18n="k2_title">Wirtschaftliche Verluste</h3><div class="prose" data-i18n="k2_body"><p>Jede Kollision hat auch schwere wirtschaftliche Folgen. Der Verlust eines Satelliten bedeutet den sofortigen Ausfall wichtiger Dienste wie GPS, Telekommunikation oder Wettervorhersage. Schrott stört auch den Betrieb: Im November 2021 musste die NASA einen geplanten Außenbordeinsatz an der ISS wegen eines möglichen Kollisionsrisikos mit Weltraumschrott auf den 2. Dezember verschieben.</p><p>Versicherer beziffern diese Risiken heute auf Milliarden, mit stetig steigenden Prämien und technischen Anforderungen. Je mehr der Weltraumverkehr wächst, desto mehr wird die Gefahr zu einem gemeinsamen Problem: Jeder neue Start erhöht das Kollisionsrisiko für alle.</p><p>Langfristig würden die Folgen weit über die Raumfahrt hinausgehen. Unsere Gesellschaft hängt immer stärker vom Weltraum ab. Eine massive Verschlechterung der niedrigen Erdumlaufbahn könnte unser Leben daher völlig durcheinanderbringen.</p></div></article>
+        <figure class="figure"><img src="../img/pertes-eco.jpg" width="1200" height="898" alt="Künstlerische Darstellung eines durch Schrott beschädigten Satelliten." data-i18n-alt="k2_cap" style="object-position:60% 55%"><figcaption data-i18n="k2_cap">Künstlerische Darstellung eines durch Schrott beschädigten Satelliten.</figcaption></figure>
+      </div>
+
+      <!-- Kessler: the Earth's debris turns red and multiplies while this block is on screen -->
+      <div class="kessler" data-scene="kessler" id="kessler">
+        <div class="kessler-head">
+          <h2 data-i18n="kessler_title">Das Kessler-Syndrom</h2>
+          
+        </div>
+        <div class="grid-2">
+          <article class="text"><div class="prose" data-i18n="kessler_body"><p>Das Kessler-Syndrom ist eine der schlimmsten möglichen Folgen der Schrottanhäufung. Es beschreibt ein Szenario, in dem die Erdumlaufbahn so überfüllt ist, dass eine einzige Kollision eine Kettenreaktion auslösen kann. Ein Satellit zerbricht und erzeugt Hunderte von Fragmenten; diese treffen andere Satelliten, die ihrerseits zerbrechen. Nach und nach werden manche Umlaufbahnen zu regelrechten Trümmerfeldern, die nicht mehr nutzbar sind.</p><p>Das Konzept wurde 1978 von Donald Kessler formuliert. Je mehr Objekte wir in den Orbit bringen, desto höher ist das Kollisionsrisiko. Ab einer bestimmten Schwelle wird der Prozess selbsterhaltend: Selbst wenn alle Starts gestoppt würden, gingen die Zusammenstöße jahrzehntelang von allein weiter.</p><p>Mehreren Modellen zufolge könnte dieser Kipppunkt zwischen 2040 und dem Ende des Jahrhunderts erreicht werden. Je mehr Fragmente Kollisionen erzeugen, desto früher wird die Schwelle erreicht, was mit den Beobachtungen der ESA übereinstimmt. Kurz gesagt: Wenn sich nichts ändert, könnten unsere Umlaufbahnen völlig verstopft und unbrauchbar werden.</p></div></article>
+          <figure class="figure kessler-sim">
+            <p class="sim-phase" aria-live="polite"><span class="sim-step" id="kStep">1/4</span><span id="kPhase"></span></p>
+            <canvas id="kesslerCanvas" aria-hidden="true"></canvas>
+            <ul class="sim-legend">
+              <li><i class="dot active"></i><b id="simActive">0</b><span data-i18n="sc_active">aktive Satelliten</span></li>
+              <li><i class="dot dead"></i><b id="simDead">0</b><span data-i18n="sc_dead">ausgefallene Satelliten</span></li>
+              <li><i class="dot frag"></i><b id="simFrags">0</b><span data-i18n="sc_frag">Fragmente</span></li>
+            </ul>
+            <button class="sim-replay" id="simReplay" type="button" data-i18n="sim_replay">Neu starten</button>
+            <figcaption data-i18n="kessler_cap">Dies ist eine vereinfachte Simulation des Kessler-Syndroms.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUTIONS ================= -->
+    <section id="solutions" class="chapter">
+      <header class="chapter-head" data-scene="sol">
+        <h2 data-i18n="sol_title">Unsere Lösungen</h2>
+        <p class="lead" data-i18n="sol_lead">Noch ist nicht alles verloren: Trotz des Ausmaßes des Problems gibt es konkrete Lösungen.</p>
+      </header>
+
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s1_title">Vorbeugung</h3><div class="prose" data-i18n="s1_body"><p>Der erste Schritt besteht einfach darin, das Problem nicht zu verschlimmern. Jeder neue Satellit sollte heute so konstruiert werden, dass er später nicht zu Schrott wird. Das erfordert bessere Praktiken schon bei der Planung, zum Beispiel ein sauberes Missionsende oder die Begrenzung von Kollisionsrisiken.</p><p>Aus diesem Gedanken entstand 2021 das Space Sustainability Rating (SSR). Das Prinzip: Raumfahrtmissionen erhalten je nach ihrem Umweltverhalten eine Bewertung (Bronze, Silber, Gold oder Platin). Die Bewertung ist öffentlich, was Unternehmen dazu bringt, sich zu verbessern, um ihr Image zu schützen. Das SSR gibt außerdem konkrete Tipps für künftige Missionen. Ziel ist eine Art positiver Wettbewerb rund um Nachhaltigkeit.</p></div></article>
+        <figure class="figure"><img src="../img/SSRgold.jpg" width="1600" height="1200" alt="Das „Gold“-Label des Space Sustainability Rating." data-i18n-alt="s1_cap" style="object-fit:contain;background:#000"><figcaption data-i18n="s1_cap">Das „Gold“-Label des Space Sustainability Rating.</figcaption></figure>
+      </div>
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s2_title">Regulierung und ein Markt für orbitale Nachhaltigkeit</h3><div class="prose" data-i18n="s2_body"><p>Das Schrottproblem kann nicht von einem einzelnen Land oder Unternehmen gelöst werden. Alle nutzen den Orbit, aber niemand will allein für seinen Schutz bezahlen. Deshalb werden mehrere Ansätze diskutiert.</p><p>Manche stellen sich ein großes internationales Abkommen vor, doch politische Spannungen machen das schwierig. Andere glauben, dass Marktdruck funktionieren könnte, denn ein Unternehmen, das die Weltraumumwelt schützt, gewinnt das Vertrauen von Kunden und Investoren. Es gibt auch die Idee eines öffentlichen Weltraumdienstes, bei dem Staaten die Aufräumarbeiten gemeinsam finanzieren, oder einer gemeinsamen Initiative privater Unternehmen, die sich darauf einigen, für Entsorgungsdienste zu bezahlen.</p><p>Das realistischste Szenario ist eine Mischung aus Zusammenarbeit zwischen Staaten und freiwilligem Engagement der Unternehmen. Ohne sie verschmutzt jeder ein bisschen weiter, und das Problem wird für alle schlimmer.</p></div></article>
+        <figure class="figure"><img src="../img/6conference.jpg" width="1600" height="960" alt="Pressekonferenz der 6. Europäischen Konferenz über Weltraumschrott, Darmstadt, 25. April 2013." data-i18n-alt="s2_cap" style="object-position:40% 50%"><figcaption data-i18n="s2_cap">Pressekonferenz der 6. Europäischen Konferenz über Weltraumschrott, Darmstadt, 25. April 2013.</figcaption></figure>
+      </div>
+      <div class="solo" data-scene="sol">
+        <article class="text"><h3 data-i18n="s3_title">Ausgediente Satelliten zum Absturz bringen</h3><div class="prose" data-i18n="s3_body"><p>Auch mit guter Vorbeugung müssen wir uns um die Objekte kümmern, die bereits im Orbit sind. Eine recht direkte Lösung ist das Deorbiting: Ein ausgedienter Satellit wird gezielt in die Atmosphäre zurückgeführt, wo er auf natürliche Weise verglüht.</p><p>Dafür müssen von Anfang an zusätzliche Triebwerke oder Energiereserven eingeplant werden. Das erhöht die Kosten, doch der Preis des Nichtstuns ist viel höher. Frankreich war eines der ersten Länder, das dieses Prinzip in sein Weltraumrecht aufnahm und Betreiber verpflichtet, das Lebensende ihrer Raumfahrzeuge besser zu planen.</p><p>Die Methode ist wirksam, muss aber sehr früh in der Mission mitgedacht werden. Nachhaltigkeit muss zur Selbstverständlichkeit werden, nicht zur Option.</p></div></article>
+      </div>
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s4_title">Technologische Aufräumprojekte</h3><div class="prose" data-i18n="s4_body"><p>Schließlich gibt es Projekte, um den Weltraum aktiv aufzuräumen. Manche nutzen Netze, ein bisschen wie beim Fischen. Das hat die europäische Mission RemoveDEBRIS getestet: Sie fing erfolgreich einen kleinen Satelliten ein und beschleunigte seinen Wiedereintritt in die Atmosphäre.</p><p>Andere Projekte setzen auf Roboterarme. Am weitesten fortgeschritten ist ClearSpace-1, entwickelt mit der EPFL (Eidgenössische Technische Hochschule Lausanne). Ziel ist es, ein großes Trümmerteil zu greifen und aus dem Orbit zu bringen. Langfristig könnte so ein echter Markt für Wartung im Weltraum entstehen.</p><p>Es gibt sogar Ideen, mit Lasern von der Erde aus kleine Trümmerteile leicht abzulenken, damit sie zurückfallen. Diese Methoden sind noch experimentell, aber vielversprechend.</p><p>Wichtig ist: Wir werden nie alle Fragmente einsammeln können. Fachleute empfehlen vor allem, jedes Jahr einige große Objekte zu entfernen, denn genau diese erzeugen bei einer Kollision Tausende neuer Trümmerteile.</p></div></article>
+        <figure class="figure"><img src="../img/CP1.jpg" width="1600" height="1008" alt="Konzeptansicht von ClearSpace-1, das mit Roboterarmen ein Trümmerteil einfängt." data-i18n-alt="s4_cap" style="object-position:55% 50%"><figcaption data-i18n="s4_cap">Konzeptansicht von ClearSpace-1, das mit Roboterarmen ein Trümmerteil einfängt.</figcaption></figure>
+      </div>
+
+      <article class="perspective" data-scene="outro">
+        <h2 data-i18n="persp_title">Ausblick</h2>
+        <div class="prose" data-i18n="persp_body"><p>Der technologische Fortschritt zeigt, dass das Aufräumen des Weltraums nach und nach möglich wird. Langfristig könnten diese Initiativen einen echten Wirtschaftszweig für den verantwortungsvollen Umgang mit Umlaufbahnen bilden.</p><p>Doch auch wenn diese Lösungen existieren, werden sie nie vollständig umgesetzt oder eingehalten, solange die Beteiligten keinen klaren Vorteil darin sehen. Es braucht einen Anreiz, der wirklich ihre Aufmerksamkeit weckt: einen finanziellen. Ohne ihn bleiben die Bemühungen lückenhaft.</p><p>Genau das zeigt das ökonomische Modell des Kessler-Syndroms der Forscher Nadir Adilov, Peter J. Alexander und Brendan M. Cunningham. Ihr Ansatz belegt, dass Nichtstun auf Dauer die weniger rentable Option wird. Je dichter der Schrott, desto schneller werden Satelliten zerstört, desto höher steigen die Versicherungskosten und desto riskanter werden Starts. Ab einer bestimmten Schwelle wird das System wirtschaftlich selbstzerstörerisch, und die Raumfahrtwirtschaft kann geschwächt werden, noch bevor die Umlaufbahnen vollständig gesättigt sind.</p><p>Mit dieser Forschungsarbeit möchte ich vor allem auf dieses Problem aufmerksam machen und es verständlich darstellen. Unsere Zivilisation wird immer technologischer und abhängiger vom Weltraum. Deshalb ist es entscheidend, zusätzlichen Druck auf private Unternehmen und Staaten auszuüben, damit sie verantwortungsvoll handeln, und sei es nur, um ihr öffentliches Ansehen zu wahren.</p><p><strong>Eines ist klar: Nichtstun hat einen echten Preis.</strong> Alle in dieser Arbeit genannten Investitionen, Regeln und Vorbeugungsmaßnahmen sind notwendig, um die Zukunft der Raumfahrt zu sichern.</p></div>
+      </article>
+    </section>
+
+    <!-- ================= FEEDBACK ================= -->
+    <section class="feedback" data-scene="outro" id="feedback">
+      <h2 data-i18n="fb_title">War diese Seite hilfreich für Sie?</h2>
+      <p class="fb-sub" data-i18n="fb_sub">Ihre Antwort hilft mir, das Projekt zu verbessern.</p>
+      <div class="fb-actions" id="fbActions">
+        <button class="btn" data-vote="yes" data-i18n="fb_yes">Ja, hilfreich</button>
+        <button class="btn ghost" data-vote="no" data-i18n="fb_no">Eher nicht</button>
+      </div>
+      <p class="fb-thanks" id="fbThanks" hidden data-i18n="fb_thanks">Danke für Ihr Feedback!</p>
+      <p class="fb-count" id="fbCount" hidden></p>
+    </section>
+
+    <!-- ================= SOURCES + FOOTER ================= -->
+    <footer class="site-footer" data-scene="outro">
+      <h3 data-i18n="src_title">Wichtigste Quellen</h3>
+      <ul class="sources">
+        <li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2024" target="_blank" rel="noopener">ESA, Space Environment Report 2024</a></li>
+        <li><a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener">ESA, Space Environment Statistics (2026)</a></li>
+        <li><a href="https://orbitaldebris.jsc.nasa.gov/" target="_blank" rel="noopener">NASA, Orbital Debris Program Office</a></li>
+        <li><a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener">UNOOSA, Outer Space Treaty (1967)</a></li>
+        <li><a href="https://spacesustainabilityrating.org/" target="_blank" rel="noopener">Space Sustainability Rating</a></li>
+        <li><a href="https://clearspace.today/" target="_blank" rel="noopener">ClearSpace</a></li>
+        <li>Adilov, Alexander &amp; Cunningham, <em>An Economic “Kessler Syndrome”</em></li>
+      </ul>
+      <p class="privacy" data-i18n="privacy">Ihre Daten: Diese Seite verwendet keine Cookies und misst keine Besuche.</p>
+      <p class="credit" data-i18n="footer">© 2026 Pauline Mophou · Forschungsarbeit</p>
+      <a class="to-top" href="#top" data-i18n="back_top">Nach oben</a>
+    </footer>
+  </main>
+
+  <!-- image lightbox -->
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../vendor/three.min.js"></script>
+  <script src="../vendor/earth-textures.js"></script>
+  <script src="../js/earth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/kessler.js"></script>
+  <script src="../js/asteroid.js"></script>
+</body>
+</html>

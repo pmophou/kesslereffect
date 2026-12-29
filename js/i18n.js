@@ -5,7 +5,9 @@
 window.I18N = {
   /* ============================== FRANÇAIS ============================== */
   fr: {
-    doc_title: "Débris en orbite : le coût de l’inaction",
+    doc_title: "Débris spatiaux et syndrome de Kessler : comprendre le problème",
+    meta_desc: "Comprendre les débris spatiaux : leur évolution, leurs causes, le syndrome de Kessler et les solutions, avec une simulation interactive et les derniers chiffres de l’ESA.",
+    menu: "Menu", lang_label: "Langue",
     nav_evo: "Évolution", nav_causes: "Causes", nav_cons: "Conséquences", nav_sol: "Solutions",
 
     hero_eyebrow: "Travail de recherche · 2026",
@@ -74,7 +76,7 @@ window.I18N = {
       "Même si des mesures existent désormais, comme la passivation (neutralisation), elles ne sont pas toujours correctement appliquées, ce qui explique pourquoi ce type d’incident continue aujourd’hui."
     ],
     c2_cap: "Vue d’artiste d’un étage de fusée qui explose en orbite.",
-    c3_title: "Destructions volontaires (tests antisatellites)",
+    c3_title: "Destructions volontaires",
     c3_body: [
       "Les destructions volontaires de satellites (tests antisatellites, ASAT) représentent une source grave et controversée de débris spatiaux. En 2007, la Chine détruit son satellite Fengyun-1C à environ 850 km d’altitude. L’impact crée un énorme nuage de débris, avec plus de 2 000 fragments de plus de 10 cm et environ 1 500 plus petits morceaux. Cette explosion est considérée comme l’événement le plus polluant de toute l’histoire spatiale. À cette altitude, les débris peuvent rester en orbite pendant des décennies.",
       "Malgré cela, d’autres pays ont suivi. En 2021, la Russie détruit son satellite Cosmos 1408, générant plus de 1 600 nouveaux débris, dont une grande partie est toujours en orbite. La situation est devenue si dangereuse que les astronautes de l’ISS (Station spatiale internationale) ont dû se mettre à l’abri.",
@@ -100,7 +102,7 @@ window.I18N = {
       "Même un fragment d’1 cm, lancé à près de 10 km/s, peut libérer une énergie comparable à celle d’une balle de fusil. Ces impacts fragilisent les structures, endommagent les capteurs et perturbent les communications, mettant progressivement hors service satellites et stations."
     ],
     k1_cap: "Impact d’un débris à très haute vitesse sur un bloc de métal.",
-    k2_title: "Pertes économiques (assurances, infrastructures)",
+    k2_title: "Pertes économiques",
     k2_body: [
       "Chaque collision entraîne aussi des conséquences économiques lourdes. La perte d’un satellite signifie l’arrêt immédiat de services essentiels comme le GPS, les télécommunications, la météo, etc. Les débris perturbent aussi les opérations : en novembre 2021, la NASA a dû reporter au 2 décembre une sortie extravéhiculaire prévue sur l’ISS, en raison d’un risque de collision avec un débris orbital.",
       "Les assureurs évaluent aujourd’hui ces risques à des milliards, avec une hausse progressive des primes et des exigences techniques. Plus le trafic spatial augmente, plus le danger devient collectif : chaque nouveau lancement accroît le risque global de collision pour tous.",
@@ -165,15 +167,17 @@ window.I18N = {
 
     src_title: "Sources principales",
     back_top: "Retour en haut",
-    privacy: "Confidentialité : ce site n’utilise ni cookies ni outil de mesure d’audience. Le nombre de personnes ayant trouvé le site utile est stocké chez Supabase (hébergeur de base de données) : un clic sur « Oui » y ajoute un vote anonyme, sans nom, e-mail ni autre donnée personnelle. Votre choix de langue et votre réponse sont enregistrés sur votre appareil.",
-    footer: "Travail de recherche de Pauline Mophou, 2026.",
+    privacy: "Vos données : ce site n’utilise pas de cookies et ne mesure pas les visites.",
+    footer: "© 2026 Pauline Mophou · Travail de recherche",
     stat_src: "Source : ESA, statistiques de l’environnement spatial, mise à jour du 17 novembre 2026",
     webgl_off: "La Terre 3D n’a pas pu se charger sur cet appareil."
   },
 
   /* ============================== ENGLISH ============================== */
   en: {
-    doc_title: "Orbital Debris: the cost of inaction",
+    doc_title: "Space debris and the Kessler syndrome explained",
+    meta_desc: "Understand space debris: how it grew, what causes it, the Kessler syndrome and the solutions, with an interactive simulation and the latest ESA figures.",
+    menu: "Menu", lang_label: "Language",
     nav_evo: "Evolution", nav_causes: "Causes", nav_cons: "Consequences", nav_sol: "Solutions",
 
     hero_eyebrow: "Research project · 2026",
@@ -242,7 +246,7 @@ window.I18N = {
       "Although measures such as passivation now exist, they are not always applied properly, which is why this kind of incident still happens today."
     ],
     c2_cap: "Artist’s impression of a rocket stage exploding in orbit.",
-    c3_title: "Deliberate destruction (anti-satellite tests)",
+    c3_title: "Deliberate destruction",
     c3_body: [
       "Deliberately destroying satellites (anti-satellite or ASAT tests) is a serious and controversial source of debris. In 2007, China destroyed its own Fengyun-1C satellite at an altitude of about 850 km. The impact created a huge debris cloud: more than 2,000 fragments larger than 10 cm and around 1,500 smaller pieces. It is considered the most polluting event in the history of spaceflight. At that altitude, debris can stay in orbit for decades.",
       "Even so, other countries followed. In 2021, Russia destroyed its Cosmos 1408 satellite, creating more than 1,600 new pieces of debris, much of which is still in orbit. The situation was so dangerous that the astronauts on the ISS (International Space Station) had to take shelter.",
@@ -268,7 +272,7 @@ window.I18N = {
       "Even a 1 cm fragment travelling at almost 10 km/s can release as much energy as a rifle bullet. These impacts weaken structures, damage sensors and disrupt communications, gradually putting satellites and stations out of action."
     ],
     k1_cap: "A hyper-velocity debris impact on a block of metal.",
-    k2_title: "Economic losses (insurance, infrastructure)",
+    k2_title: "Economic losses",
     k2_body: [
       "Every collision also has heavy economic consequences. Losing a satellite means essential services such as GPS, telecommunications and weather forecasting stop immediately. Debris also disrupts operations: in November 2021, NASA had to postpone a planned spacewalk at the ISS to 2 December because of a potential collision risk with orbital debris.",
       "Insurers now value these risks in the billions, with steadily rising premiums and technical requirements. The more space traffic grows, the more the danger becomes shared: every new launch raises the overall collision risk for everyone.",
@@ -333,15 +337,17 @@ window.I18N = {
 
     src_title: "Main sources",
     back_top: "Back to top",
-    privacy: "Privacy: this site uses no cookies or analytics. The number of people who found the site useful is stored with Supabase (a database host): clicking “Yes” adds one anonymous vote, with no name, email or other personal data. Your language choice and your answer are stored on your device.",
-    footer: "Research project by Pauline Mophou, 2026.",
+    privacy: "Your data: this site uses no cookies and does not track visits.",
+    footer: "© 2026 Pauline Mophou · Research project",
     stat_src: "Source: ESA, Space Environment Statistics, updated 17 November 2026",
     webgl_off: "The 3D Earth could not load on this device."
   },
 
   /* ============================== DEUTSCH ============================== */
   de: {
-    doc_title: "Weltraumschrott: der Preis des Nichtstuns",
+    doc_title: "Weltraumschrott und das Kessler-Syndrom erklärt",
+    meta_desc: "Weltraumschrott verstehen: Entwicklung, Ursachen, das Kessler-Syndrom und mögliche Lösungen, mit interaktiver Simulation und den neuesten ESA-Zahlen.",
+    menu: "Menü", lang_label: "Sprache",
     nav_evo: "Entwicklung", nav_causes: "Ursachen", nav_cons: "Folgen", nav_sol: "Lösungen",
 
     hero_eyebrow: "Forschungsarbeit · 2026",
@@ -410,7 +416,7 @@ window.I18N = {
       "Auch wenn es inzwischen Maßnahmen wie die Passivierung gibt, werden sie nicht immer richtig umgesetzt. Deshalb kommt es auch heute noch zu solchen Vorfällen."
     ],
     c2_cap: "Künstlerische Darstellung einer explodierenden Raketenstufe im Orbit.",
-    c3_title: "Absichtliche Zerstörung (Antisatellitentests)",
+    c3_title: "Absichtliche Zerstörung",
     c3_body: [
       "Die absichtliche Zerstörung von Satelliten (Antisatelliten- oder ASAT-Tests) ist eine schwerwiegende und umstrittene Quelle von Weltraumschrott. 2007 zerstörte China seinen Satelliten Fengyun-1C in rund 850 km Höhe. Der Einschlag erzeugte eine riesige Trümmerwolke mit über 2.000 Fragmenten größer als 10 cm und etwa 1.500 kleineren Teilen. Er gilt als das umweltschädlichste Ereignis der gesamten Raumfahrtgeschichte. In dieser Höhe können Trümmer jahrzehntelang im Orbit bleiben.",
       "Trotzdem folgten andere Länder. 2021 zerstörte Russland seinen Satelliten Kosmos 1408 und erzeugte über 1.600 neue Trümmerteile, von denen sich viele noch immer im Orbit befinden. Die Lage war so gefährlich, dass die Astronauten der ISS (Internationale Raumstation) Schutz suchen mussten.",
@@ -436,7 +442,7 @@ window.I18N = {
       "Schon ein 1 cm großes Fragment mit fast 10 km/s kann so viel Energie freisetzen wie eine Gewehrkugel. Solche Einschläge schwächen Strukturen, beschädigen Sensoren und stören die Kommunikation, bis Satelliten und Stationen nach und nach ausfallen."
     ],
     k1_cap: "Einschlag von Weltraumschrott mit sehr hoher Geschwindigkeit in einen Metallblock.",
-    k2_title: "Wirtschaftliche Verluste (Versicherungen, Infrastruktur)",
+    k2_title: "Wirtschaftliche Verluste",
     k2_body: [
       "Jede Kollision hat auch schwere wirtschaftliche Folgen. Der Verlust eines Satelliten bedeutet den sofortigen Ausfall wichtiger Dienste wie GPS, Telekommunikation oder Wettervorhersage. Schrott stört auch den Betrieb: Im November 2021 musste die NASA einen geplanten Außenbordeinsatz an der ISS wegen eines möglichen Kollisionsrisikos mit Weltraumschrott auf den 2. Dezember verschieben.",
       "Versicherer beziffern diese Risiken heute auf Milliarden, mit stetig steigenden Prämien und technischen Anforderungen. Je mehr der Weltraumverkehr wächst, desto mehr wird die Gefahr zu einem gemeinsamen Problem: Jeder neue Start erhöht das Kollisionsrisiko für alle.",
@@ -501,8 +507,8 @@ window.I18N = {
 
     src_title: "Wichtigste Quellen",
     back_top: "Nach oben",
-    privacy: "Datenschutz: Diese Seite verwendet weder Cookies noch Analyse-Tools. Die Zahl der Personen, die die Seite nützlich fanden, wird bei Supabase (einem Datenbank-Anbieter) gespeichert: Ein Klick auf „Ja“ fügt eine anonyme Stimme hinzu, ohne Namen, E-Mail oder andere persönliche Daten. Ihre Sprachwahl und Ihre Antwort werden auf Ihrem Gerät gespeichert.",
-    footer: "Forschungsarbeit von Pauline Mophou, 2026.",
+    privacy: "Ihre Daten: Diese Seite verwendet keine Cookies und misst keine Besuche.",
+    footer: "© 2026 Pauline Mophou · Forschungsarbeit",
     stat_src: "Quelle: ESA, Space Environment Statistics, Stand 17. November 2026",
     webgl_off: "Die 3D-Erde konnte auf diesem Gerät nicht geladen werden."
   }

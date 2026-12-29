@@ -297,19 +297,28 @@
     pointer.y = e.clientY / window.innerHeight - 0.5;
   }, { passive: true });
 
+  // size from the canvas itself (not innerWidth/innerHeight): in-app browsers (Instagram…) and
+  // phone toolbars make those differ from the real visible area, which stretched the Earth into an oval
   function resize() {
-    const w = window.innerWidth, h = window.innerHeight;
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   window.addEventListener("resize", resize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   resize();
 
   const clock = new THREE.Clock();
   let t = 0, spinAngle = 0;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let first = true;
   function frame() {
+    requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), 0.05);
+    if (first) { Object.assign(cur, target); first = false; }   // start in place: no slide-in on page load
+    if (window.Scene && Scene.paused) return;                    // fully covered (black): stop drawing, saves the phone's battery
     t += reduced ? dt * 0.3 : dt;
     const k = 1 - Math.exp(-dt * 1.8);
     for (const key in target) cur[key] += (target[key] - cur[key]) * k;
@@ -329,9 +338,8 @@
     stars.rotation.y = t * 0.004;
 
     renderer.render(scene, camera);
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  window.Scene = { target, sim, ready: true };
+  window.Scene = { target, sim, ready: true, paused: false, jump: () => Object.assign(cur, target) };
 })();

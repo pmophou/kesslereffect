@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Débris en orbite : le coût de l’inaction</title>
+  <meta name="description" content="Débris spatiaux : évolution, causes, conséquences et solutions. Un travail de recherche interactif, en français, anglais et allemand.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta property="og:title" content="Débris en orbite : le coût de l’inaction">
+  <meta property="og:description" content="Évolution, causes, conséquences et solutions des débris spatiaux. Travail de recherche interactif (FR / EN / DE).">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kesslereffect.org/img/share.jpg">
+  <meta property="og:url" content="https://kesslereffect.org/">
+  <link rel="canonical" href="https://kesslereffect.org/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 3D scene (Earth + debris + stars), fixed behind everything -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scene-shade" id="sceneShade" aria-hidden="true"></div>
+  <div class="warm-glow" id="warmGlow" aria-hidden="true"></div>
+  <div class="no-webgl" id="noWebgl" hidden><span data-i18n="webgl_off"></span></div>
+
+  <!-- one single navigation bar -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#4aa3ff"/><ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="#cfe6ff" stroke-width="1.3" transform="rotate(-20 16 16)"/><circle cx="28.5" cy="11.6" r="1.6" fill="#fff"/></svg>
+      <span>Orbital&nbsp;Debris</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#evolution" data-i18n="nav_evo"></a>
+      <a href="#causes" data-i18n="nav_causes"></a>
+      <a href="#consequences" data-i18n="nav_cons"></a>
+      <a href="#solutions" data-i18n="nav_sol"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language / Sprache">
+      <a href="{{LINK_fr}}" hreflang="fr" lang="fr" data-lang="fr">FR</a><a href="{{LINK_en}}" hreflang="en" lang="en" data-lang="en">EN</a><a href="{{LINK_de}}" hreflang="de" lang="de" data-lang="de">DE</a>
+    </div>
+    <!-- phones: small language button (the sections stay visible in the bar) -->
+    <div class="lang-mobile">
+      <button class="lang-btn" id="langBtn" type="button" aria-expanded="false" aria-controls="langPanel" data-i18n-aria="lang_label">{{LANG_UPPER}}</button>
+      <div class="lang-panel" id="langPanel" hidden>
+        <a href="{{LINK_fr}}" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="{{LINK_en}}" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="{{LINK_de}}" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-scene="hero">
+      <div class="hero-inner">
+        <h1 data-i18n="hero_title"></h1>
+        <p class="hero-sub" data-i18n="hero_sub"></p>
+        <a class="btn" href="#evolution" data-i18n="hero_cta"></a>
+      </div>
+      <div class="scroll-hint"><span data-i18n="hero_scroll"></span><i></i></div>
+    </section>
+
+    <!-- ================= EVOLUTION ================= -->
+    <section id="evolution" class="chapter">
+      <header class="chapter-head" data-scene="evo-text">
+        <h2 data-i18n="evo_title"></h2>
+        <p class="lead" data-i18n="evo_lead"></p>
+      </header>
+
+      <!-- key dates (static, quick to read) -->
+      <ol class="timeline" data-scene="evo-text">
+        <li><b>1957</b><span data-i18n="ev_1957"></span></li>
+        <li><b>1978</b><span data-i18n="ev_1978"></span></li>
+        <li><b>1996</b><span data-i18n="ev_1996"></span></li>
+        <li><b>2007</b><span data-i18n="ev_2007"></span></li>
+        <li><b>2009</b><span data-i18n="ev_2009"></span></li>
+        <li><b>2019</b><span data-i18n="ev_2019"></span></li>
+        <li><b>2021</b><span data-i18n="ev_2021"></span></li>
+      </ol>
+
+      <div class="grid-2" data-scene="evo-text">
+        <article class="text">
+          <h3 data-i18n="democ_title"></h3>
+          <div class="prose" data-i18n="democ_body"></div>
+        </article>
+        <aside class="stats">
+          <div class="stat big"><span class="number" data-target="28840">0</span><p data-i18n="stat1"></p></div>
+          <div class="stat-row">
+            <div class="stat"><span class="number" data-target="7420">0</span><p data-i18n="stat2"></p></div>
+            <div class="stat"><span class="number" data-target="47620">0</span><p data-i18n="stat3"></p></div>
+          </div>
+          <p class="stat-source"><a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener" data-i18n="stat_src"></a></p>
+        </aside>
+      </div>
+
+      <div class="grid-2" data-scene="evo-text">
+        <article class="text">
+          <h3 data-i18n="chart_title"></h3>
+          <div class="prose" data-i18n="chart_body"></div>
+        </article>
+        <figure class="figure chart">
+          <button class="zoomable" type="button" data-full="img/graphic1.jpg"><img src="img/graphic1.jpg" width="1600" height="771" alt="" data-i18n-alt="chart_cap"></button>
+          <figcaption data-i18n="chart_cap"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CAUSES ================= -->
+    <section id="causes" class="chapter" data-scene="causes">
+      <header class="chapter-head">
+        <h2 data-i18n="causes_title"></h2>
+        <p class="lead" data-i18n="causes_lead"></p>
+      </header>
+
+      <div class="slider" id="slider">
+        <div class="slider-tabs" role="tablist" id="sliderTabs">
+          <button role="tab" data-i18n="c1_title"></button>
+          <button role="tab" data-i18n="c2_title"></button>
+          <button role="tab" data-i18n="c3_title"></button>
+          <button role="tab" data-i18n="c4_title"></button>
+        </div>
+        <div class="slider-viewport">
+          <div class="slider-track" id="sliderTrack">
+            <article class="slide" style="--halo: rgba(74,163,255,.28)">
+              <div class="slide-text"><h3 data-i18n="c1_title"></h3><div class="prose" data-i18n="c1_body"></div></div>
+              <figure class="figure"><img src="img/iridium2.jpg" width="1024" height="1376" alt="" data-i18n-alt="c1_cap" style="object-position:50% 40%"><figcaption data-i18n="c1_cap"></figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(255,140,60,.25)">
+              <div class="slide-text"><h3 data-i18n="c2_title"></h3><div class="prose" data-i18n="c2_body"></div></div>
+              <figure class="figure"><img src="img/explosion.jpg" width="1280" height="853" alt="" data-i18n-alt="c2_cap" style="object-position:60% 40%"><figcaption data-i18n="c2_cap"></figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(200,90,255,.25)">
+              <div class="slide-text"><h3 data-i18n="c3_title"></h3><div class="prose" data-i18n="c3_body"></div></div>
+              <figure class="figure"><img src="img/kosmos.jpg" width="1600" height="1066" alt="" data-i18n-alt="c3_cap" style="object-position:55% 40%"><figcaption data-i18n="c3_cap"></figcaption></figure>
+            </article>
+            <article class="slide" style="--halo: rgba(120,255,200,.2)">
+              <div class="slide-text"><h3 data-i18n="c4_title"></h3><div class="prose" data-i18n="c4_body"></div></div>
+              <figure class="figure"><img src="img/space-treaty3.jpg" width="913" height="936" alt="" data-i18n-alt="c4_cap" style="object-position:50% 45%"><figcaption data-i18n="c4_cap"></figcaption></figure>
+            </article>
+          </div>
+        </div>
+        <div class="slider-nav">
+          <button class="arrow" id="prevSlide" data-i18n-aria="slide_prev">‹</button>
+          <div class="dots" id="sliderDots"></div>
+          <button class="arrow" id="nextSlide" data-i18n-aria="slide_next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSEQUENCES ================= -->
+    <section id="consequences" class="chapter">
+      <header class="chapter-head" data-scene="cons">
+        <h2 data-i18n="cons_title"></h2>
+        <p class="lead" data-i18n="cons_lead"></p>
+      </header>
+
+      <div class="grid-2" data-scene="cons">
+        <article class="text"><h3 data-i18n="k1_title"></h3><div class="prose" data-i18n="k1_body"></div></article>
+        <figure class="figure"><img src="img/velocity2.jpg" width="1113" height="993" alt="" data-i18n-alt="k1_cap" style="object-position:50% 45%"><figcaption data-i18n="k1_cap"></figcaption></figure>
+      </div>
+      <div class="grid-2" data-scene="cons">
+        <article class="text"><h3 data-i18n="k2_title"></h3><div class="prose" data-i18n="k2_body"></div></article>
+        <figure class="figure"><img src="img/pertes-eco.jpg" width="1200" height="898" alt="" data-i18n-alt="k2_cap" style="object-position:60% 55%"><figcaption data-i18n="k2_cap"></figcaption></figure>
+      </div>
+
+      <!-- Kessler: the Earth's debris turns red and multiplies while this block is on screen -->
+      <div class="kessler" data-scene="kessler" id="kessler">
+        <div class="kessler-head">
+          <h2 data-i18n="kessler_title"></h2>
+          
+        </div>
+        <div class="grid-2">
+          <article class="text"><div class="prose" data-i18n="kessler_body"></div></article>
+          <figure class="figure kessler-sim">
+            <p class="sim-phase" aria-live="polite"><span class="sim-step" id="kStep">1/4</span><span id="kPhase"></span></p>
+            <canvas id="kesslerCanvas" aria-hidden="true"></canvas>
+            <ul class="sim-legend">
+              <li><i class="dot active"></i><b id="simActive">0</b><span data-i18n="sc_active"></span></li>
+              <li><i class="dot dead"></i><b id="simDead">0</b><span data-i18n="sc_dead"></span></li>
+              <li><i class="dot frag"></i><b id="simFrags">0</b><span data-i18n="sc_frag"></span></li>
+            </ul>
+            <button class="sim-replay" id="simReplay" type="button" data-i18n="sim_replay"></button>
+            <figcaption data-i18n="kessler_cap"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUTIONS ================= -->
+    <section id="solutions" class="chapter">
+      <header class="chapter-head" data-scene="sol">
+        <h2 data-i18n="sol_title"></h2>
+        <p class="lead" data-i18n="sol_lead"></p>
+      </header>
+
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s1_title"></h3><div class="prose" data-i18n="s1_body"></div></article>
+        <figure class="figure"><img src="img/SSRgold.jpg" width="1600" height="1200" alt="" data-i18n-alt="s1_cap" style="object-fit:contain;background:#000"><figcaption data-i18n="s1_cap"></figcaption></figure>
+      </div>
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s2_title"></h3><div class="prose" data-i18n="s2_body"></div></article>
+        <figure class="figure"><img src="img/6conference.jpg" width="1600" height="960" alt="" data-i18n-alt="s2_cap" style="object-position:40% 50%"><figcaption data-i18n="s2_cap"></figcaption></figure>
+      </div>
+      <div class="solo" data-scene="sol">
+        <article class="text"><h3 data-i18n="s3_title"></h3><div class="prose" data-i18n="s3_body"></div></article>
+      </div>
+      <div class="grid-2" data-scene="sol">
+        <article class="text"><h3 data-i18n="s4_title"></h3><div class="prose" data-i18n="s4_body"></div></article>
+        <figure class="figure"><img src="img/CP1.jpg" width="1600" height="1008" alt="" data-i18n-alt="s4_cap" style="object-position:55% 50%"><figcaption data-i18n="s4_cap"></figcaption></figure>
+      </div>
+
+      <article class="perspective" data-scene="outro">
+        <h2 data-i18n="persp_title"></h2>
+        <div class="prose" data-i18n="persp_body"></div>
+      </article>
+    </section>
+
+    <!-- ================= FEEDBACK ================= -->
+    <section class="feedback" data-scene="outro" id="feedback">
+      <h2 data-i18n="fb_title"></h2>
+      <p class="fb-sub" data-i18n="fb_sub"></p>
+      <div class="fb-actions" id="fbActions">
+        <button class="btn" data-vote="yes" data-i18n="fb_yes"></button>
+        <button class="btn ghost" data-vote="no" data-i18n="fb_no"></button>
+      </div>
+      <p class="fb-thanks" id="fbThanks" hidden data-i18n="fb_thanks"></p>
+      <p class="fb-count" id="fbCount" hidden></p>
+    </section>
+
+    <!-- ================= SOURCES + FOOTER ================= -->
+    <footer class="site-footer" data-scene="outro">
+      <h3 data-i18n="src_title"></h3>
+      <ul class="sources">
+        <li><a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2024" target="_blank" rel="noopener">ESA, Space Environment Report 2024</a></li>
+        <li><a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener">ESA, Space Environment Statistics (2026)</a></li>
+        <li><a href="https://orbitaldebris.jsc.nasa.gov/" target="_blank" rel="noopener">NASA, Orbital Debris Program Office</a></li>
+        <li><a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener">UNOOSA, Outer Space Treaty (1967)</a></li>
+        <li><a href="https://spacesustainabilityrating.org/" target="_blank" rel="noopener">Space Sustainability Rating</a></li>
+        <li><a href="https://clearspace.today/" target="_blank" rel="noopener">ClearSpace</a></li>
+        <li>Adilov, Alexander &amp; Cunningham, <em>An Economic “Kessler Syndrome”</em></li>
+      </ul>
+      <p class="privacy" data-i18n="privacy"></p>
+      <p class="credit" data-i18n="footer"></p>
+      <a class="to-top" href="#top" data-i18n="back_top"></a>
+    </footer>
+  </main>
+
+  <!-- image lightbox -->
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/earth-textures.js"></script>
+  <script src="js/earth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/kessler.js"></script>
+  <script src="js/asteroid.js"></script>
+</body>
+</html>
